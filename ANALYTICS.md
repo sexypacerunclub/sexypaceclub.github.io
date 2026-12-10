@@ -21,6 +21,8 @@ Every meaningful call-to-action on the site carries a `data-cta="..."` attribute
 | `christmas_party_banner` | Red/green banner at the top — jumps to the Christmas Party section (temporary., Sat Dec 12; self-expires Dec 13) |
 | `christmas_party_directions` | Christmas Party section "Get Directions" button — Google Maps |
 | `christmas_party_share` | Christmas Party section "Share With a Friend" button (UTM campaign `christmas_party_2026`) |
+| `holiday_break_banner` | Green holiday banner at the top (Dec 13 to Jan 6) — jumps to the Last Run / Holiday Break section |
+| `last_run_share` | Holiday Break section "Bring a Friend to the Last Run" button, through Dec 16 (UTM campaign `last_run_2026`) |
 | `photos_banner` | Permanent banner under the nav, links to `#photos` — lets social traffic jump straight to the photo credits section without scrolling |
 | `photo_album` | Gallery section, Jacob's "View Jacob's Latest Photos" button — his most recent album (was an Adobe Lightroom share; now Google Photos) |
 | `photo_album_previous` | Gallery section, Jacob's "Previous Set" button — the album before his latest (same pattern as Johnny's) |
