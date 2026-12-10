@@ -318,6 +318,7 @@
     #christmas-party .btn-ghost:hover { background: #fff; color: #8a1428; }
     .xm-countdown { display: inline-block; background: #fff; color: #8a1428; border-radius: 999px; padding: 0.4em 1em; font-weight: 700; font-size: 0.95rem; margin: 0 0 1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
     .xm-countdown:empty { display: none; }
+    .hero-break-note { color: #cfeedd; }
 
     /* Last run of 2026 (Wed Dec 16) + holiday break (no runs Dec 23 / Dec 30, back Jan 6).
        Green to pair with the Christmas red; same stripe + snow, all inside dated blocks. */
@@ -513,7 +514,12 @@
           <li>🏃 <strong>Every Wednesday</strong> · 7PM</li>
           <li>📍 Hermann Park — Miller Hill / Reflection Pool</li>
           <li>💸 <strong>100% Free</strong></li>
+          <li class="hero-break-note" data-expires="2026-12-17T00:00:00-06:00">🏁 <strong>Wed Dec 16: last run of 2026</strong>, then on break until Jan 6</li>
+          <li class="hero-break-note" data-starts="2026-12-17T00:00:00-06:00" data-expires="2027-01-07T00:00:00-06:00">🎄 <strong>On break until Jan 6</strong>, no runs Dec 23 &amp; 30</li>
         </ul>
+        <script>
+          (function (s) { var n = Date.now(), e = s.previousElementSibling; [].slice.call(e.querySelectorAll('[data-starts],[data-expires]')).forEach(function (x) { var a = Date.parse(x.getAttribute('data-starts')), t = Date.parse(x.getAttribute('data-expires')); if ((a && n < a) || (t && n > t)) x.remove(); }); })(document.currentScript);
+        </script>
         <div class="hero-ctas">
           <a class="btn btn-checkin" href="/checkin/" data-cta="check_in">✅ At the Run? Check In</a>
           <a class="btn btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd6Nxn-bmRdK2NwA_FARF_F3Kb3gqRXmtDQGRa8V18yfsKVeQ/viewform" target="_blank" rel="noopener" data-cta="join_crew">New? Join the Crew</a>
