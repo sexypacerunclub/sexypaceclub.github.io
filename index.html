@@ -252,6 +252,16 @@
     .gallery-grid a { position: relative; display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
     .gallery-grid img { aspect-ratio: 3/4; object-fit: cover; transition: transform 0.4s ease; }
     .gallery-grid a:hover img { transform: scale(1.06); }
+    /* Mixed-orientation gallery: .wide = landscape photo spanning 2 columns (matches the portrait row
+       height on desktop), .wide-full = panoramic group strip across the whole grid. */
+    .gallery-grid a.wide { grid-column: span 2; }
+    .gallery-grid a.wide img { aspect-ratio: 3/2; width: 100%; }
+    .gallery-grid a.wide-full { grid-column: 1 / -1; }
+    .gallery-grid a.wide-full img { aspect-ratio: 2.1/1; width: 100%; }
+    @media (min-width: 720px) {
+      .gallery-grid a.wide { position: relative; }
+      .gallery-grid a.wide img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    }
     .follow-row { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
 
     /* Photographer credits grid */
@@ -601,10 +611,10 @@
         <p>Real runs, real people, zero stock photos.</p>
       </div>
       <div class="gallery-grid">
-        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-1.webp" alt="Sexy Pace run highlight" width="800" height="1200" loading="lazy" /></a>
-        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-2.webp" alt="Sexy Pace run highlight" width="800" height="1200" loading="lazy" /></a>
-        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-3.webp" alt="Sexy Pace crew group photo after a run" width="800" height="1200" loading="lazy" /></a>
-        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="christmas-party-2026-flyer.webp" alt="Flyer from the temporary. Christmas Party with Sexy Pace Run Club, Dec 12: run, coffee, rave, toy drive." width="900" height="1125" loading="lazy" /></a>
+        <a class="wide" href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-run.webp" alt="Sexy Pace runners streaming down the path in Hermann Park at night, headlamps on, one in a Christmas sweater and bandana leading the pack" width="1300" height="977" loading="lazy" /></a>
+        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-lights.webp" alt="A runner wrapped in colorful string lights at a Sexy Pace holiday run" width="900" height="1200" loading="lazy" /></a>
+        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-night-run.webp" alt="A runner in a cap and blue shorts running toward the camera at night" width="900" height="1200" loading="lazy" /></a>
+        <a class="wide-full" href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-crew.webp" alt="The Sexy Pace crew smiling in a group photo after the holiday run" width="1600" height="752" loading="lazy" /></a>
       </div>
       <div id="photos" class="section-head" style="margin-top:2.5rem;">
         <span class="eyebrow">This Week's Photos</span>
