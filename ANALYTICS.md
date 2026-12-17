@@ -18,10 +18,9 @@ Every meaningful call-to-action on the site carries a `data-cta="..."` attribute
 | `check_in` | Nav, hero, mobile sticky bar — links to `/checkin/`, a custom check-in page (replaced the Google Form) |
 | `join_crew` | Nav, hero, About, Signup section |
 | `hero_share` | Hero section "Share this with them" link — evergreen invite-a-friend/accountability-buddy share |
-| `christmas_party_banner` | Red/green banner at the top — jumps to the Christmas Party section (temporary., Sat Dec 12; self-expires Dec 13) |
-| `christmas_party_directions` | Christmas Party section "Get Directions" button — Google Maps |
-| `christmas_party_share` | Christmas Party section "Share With a Friend" button (UTM campaign `christmas_party_2026`) |
 | `holiday_break_banner` | Green holiday banner at the top (Dec 13 to Jan 6) — jumps to the Last Run / Holiday Break section |
+| `survey_banner` | Holiday banner at the top, Dec 17 to Jan 6 — opens the end-of-year Google Form survey |
+| `survey_cta` | Holiday Break section "Take the End-of-Year Survey" button, Dec 17 to Jan 6 |
 | `last_run_share` | Holiday Break section "Bring a Friend to the Last Run" button, through Dec 16 (UTM campaign `last_run_2026`) |
 | `photos_banner` | Permanent banner under the nav, links to `#photos` — lets social traffic jump straight to the photo credits section without scrolling |
 | `photo_album` | Gallery section, Jacob's "View Jacob's Latest Photos" button — his most recent album (was an Adobe Lightroom share; now Google Photos) |
