@@ -270,54 +270,13 @@
     .photographer-card .btn { margin-top: auto; }
     .photographer-card .btn + .btn { margin-top: 0.6rem; }
 
-    /* Christmas party (Sat Dec 12) — palette from the flyer: deep red + white. All holiday decoration
-       (candy-cane stripes, snow) lives inside these dated blocks so it leaves with them. */
-    #xmas-banner { background: linear-gradient(90deg, #8a1428 0%, #8a1428 55%, #1f5a3a 100%); position: relative; }
-    #xmas-banner::after, #christmas-party::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
-      background: repeating-linear-gradient(135deg, #ffffff 0 9px, #c41e3a 9px 18px);
-    }
-    #christmas-party::after { bottom: auto; top: 0; height: 7px; }
+    /* Shared by the holiday-break banner/section (the Dec 12 Christmas Party blocks were deleted
+       after the event). Holiday decoration lives only inside dated blocks so it leaves with them. */
     .xmas-banner-link { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.05rem 0.7rem; padding: 0.65rem 1.25rem 0.8rem; color: #fff; font-size: 0.92rem; text-decoration: none; }
     .xmas-banner-link strong { font-weight: 700; }
     .xmas-banner-link span { font-weight: 500; opacity: 0.92; }
     .xmas-banner-link:hover { background: rgba(0,0,0,0.16); }
-    #christmas-party { position: relative; overflow: hidden; background: linear-gradient(160deg, #8a1428 0%, #5a0b1a 100%); color: #fff; padding-top: calc(4.5rem + 7px); }
-    #christmas-party::before {
-      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.55;
-      background-image:
-        radial-gradient(circle, rgba(255,255,255,0.9) 1.4px, transparent 2px),
-        radial-gradient(circle, rgba(255,255,255,0.7) 1px, transparent 1.6px),
-        radial-gradient(circle, rgba(255,255,255,0.5) 2px, transparent 2.6px);
-      background-size: 130px 130px, 83px 83px, 210px 210px;
-      background-position: 0 0, 31px 47px, 90px 20px;
-    }
-    @media (prefers-reduced-motion: no-preference) {
-      #christmas-party::before { animation: snow-drift 40s linear infinite; }
-      @keyframes snow-drift { to { background-position: 40px 130px, 12px 130px, 60px 210px; } }
-    }
-    #christmas-party .wrap { position: relative; z-index: 1; }
-    .xm-grid { display: grid; gap: 2rem; align-items: center; }
-    @media (min-width: 880px) { .xm-grid { grid-template-columns: 0.8fr 1.2fr; } }
-    .xm-flyer { order: 2; width: 100%; max-width: 440px; margin: 0 auto; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 12px 34px rgba(0,0,0,0.5); }
-    @media (min-width: 880px) { .xm-flyer { order: 0; } }
-    #christmas-party .eyebrow { color: #ffd9de; }
-    #christmas-party h2 { color: #fff; font-size: clamp(2.1rem, 6vw, 3.2rem); line-height: 1; }
-    .xm-sub { font-family: var(--display); text-transform: uppercase; letter-spacing: 3px; color: #ffd9de; font-size: 1.05rem; margin: 0.5rem 0 0; }
-    .xm-tag { font-size: 1.08rem; margin: 0.9rem 0 1.2rem; color: #ffeef0; max-width: 46ch; }
-    .xm-facts { list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; gap: 0.45rem; font-size: 1.02rem; font-weight: 700; }
-    .xm-facts li small { display: block; font-weight: 500; font-size: 0.88rem; opacity: 0.85; }
-    .xm-djs { margin: 0 0 1.5rem; }
-    .xm-djs strong { display: block; margin-bottom: 0.5rem; font-size: 1.02rem; }
-    .xm-dj-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .xm-dj { background: #fff; color: #8a1428; border-radius: 999px; padding: 0.35em 0.95em; font-size: 0.9rem; font-weight: 700; }
     .xm-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
-    #christmas-party .btn-primary { background: #fff; color: #8a1428; }
-    #christmas-party .btn-primary:hover { background: #ffeef0; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
-    #christmas-party .btn-ghost { color: #fff; border-color: #fff; }
-    #christmas-party .btn-ghost:hover { background: #fff; color: #8a1428; }
-    .xm-countdown { display: inline-block; background: #fff; color: #8a1428; border-radius: 999px; padding: 0.4em 1em; font-weight: 700; font-size: 0.95rem; margin: 0 0 1rem; box-shadow: 0 6px 18px rgba(0,0,0,0.3); }
-    .xm-countdown:empty { display: none; }
     .hero-break-note { color: #cfeedd; }
 
     /* Last run of 2026 (Wed Dec 16) + holiday break (no runs Dec 23 / Dec 30, back Jan 6).
@@ -465,28 +424,18 @@
     </div>
   </nav>
 
-  <!-- CHRISTMAS PARTY banner, Sat Dec 12. Dated: hides itself after data-expires; delete it from the
-       file afterwards (client-side removal leaves the text in the page source). -->
-  <div id="xmas-banner" data-expires="2026-12-13T00:00:00-06:00">
-    <a class="wrap xmas-banner-link" href="#christmas-party" data-cta="christmas_party_banner">
-      <strong>🎄 THIS SATURDAY: temporary. Christmas Party</strong>
-      <span>Run · Coffee · 4 DJs · Toy drive · details ↓</span>
-    </a>
-  </div>
-  <script>
-    (function (s) { var e = s.previousElementSibling, t = e && Date.parse(e.getAttribute('data-expires')); if (t && Date.now() > t) e.remove(); })(document.currentScript);
-  </script>
-
   <!-- HOLIDAY BREAK banner. Takes over from the Christmas banner on Dec 13 (data-starts) so
        there is only ever one holiday band. Two phases inside: "last run Wed Dec 16" until the
-       end of Dec 16, then "on break, back Jan 6". Whole thing gone after Jan 6; delete it then.
+       end of Dec 16, then "on break until Jan 6" + end-of-year survey link. Whole thing gone after Jan 6; delete it then.
        This script variant also removes any child whose own data-starts/data-expires is out of range. -->
   <div id="break-banner" data-starts="2026-12-13T00:00:00-06:00" data-expires="2027-01-07T00:00:00-06:00">
-    <a class="wrap xmas-banner-link" href="#holiday-break" data-cta="holiday_break_banner">
-      <strong data-expires="2026-12-17T00:00:00-06:00">🏁 Wed Dec 16: Last run of 2026</strong>
-      <span data-expires="2026-12-17T00:00:00-06:00">Then holiday break · back Wed Jan 6 ↓</span>
-      <strong data-starts="2026-12-17T00:00:00-06:00">🎄 Holiday break: no runs Dec 23 &amp; 30</strong>
-      <span data-starts="2026-12-17T00:00:00-06:00">Back Wed, Jan 6 · 7PM ↓</span>
+    <a class="wrap xmas-banner-link" href="#holiday-break" data-cta="holiday_break_banner" data-expires="2026-12-17T00:00:00-06:00">
+      <strong>🏁 Wed Dec 16: Last run of 2026</strong>
+      <span>Then holiday break · back Wed Jan 6 ↓</span>
+    </a>
+    <a class="wrap xmas-banner-link" href="https://docs.google.com/forms/d/e/1FAIpQLScqe9CJk7anxCduF5bYzIMvMVgkrcmcUZtV5uqRTI1hdAHrzg/viewform?usp=header" target="_blank" rel="noopener" data-cta="survey_banner" data-starts="2026-12-17T00:00:00-06:00">
+      <strong>🎄 Holiday break until Jan 6</strong>
+      <span>Tell us how we did: end-of-year survey 💗 →</span>
     </a>
   </div>
   <script>
@@ -534,47 +483,6 @@
   </header>
 
   <!-- ============================================================
-       CHRISTMAS PARTY, Sat Dec 12, 2026, 8AM-12PM, hosted by temporary. (Temporary Coffee,
-       3008 McKinney St) with a 3 mile Sexy Pace run. Dated: hides itself after data-expires;
-       delete it from the file afterwards. Facts are the flyer's only: no cost, RSVP or run
-       start time was given, so none is shown.
-       ============================================================ -->
-  <section id="christmas-party" data-expires="2026-12-13T00:00:00-06:00">
-    <div class="wrap xm-grid">
-      <img class="xm-flyer" src="christmas-party-2026-flyer.webp" alt="Flyer: temporary. Christmas Party, 12/12, 8AM to 12PM. Run, coffee, rave. DJ lineup: Laú, Sebas, imax713, Ingrid. Toy drive. 3 mile run with Sexy Pace Run Club. Local vendors. 3008 McKinney St, Houston, TX 77003." width="900" height="1125" loading="lazy" />
-      <div>
-        <p class="xm-countdown" id="xm-countdown" aria-live="polite"></p>
-        <span class="eyebrow" style="display:block;">Saturday, Dec 12 · 8AM–12PM</span>
-        <h2>🎄 temporary. Christmas Party</h2>
-        <p class="xm-sub">Run · Coffee · Rave</p>
-        <p class="xm-tag">Our biggest party of the year. Run 3 miles with the crew, then stay all morning for coffee, four DJs, local vendors and a toy drive. Bring your people, bring a toy, bring the holiday spirit. 🎁</p>
-        <ul class="xm-facts">
-          <li>📍 temporary. · 3008 McKinney St, Houston, TX 77003</li>
-          <li>🏃 3 mile run with Sexy Pace Run Club</li>
-          <li>🎁 Toy drive</li>
-          <li>🛍️ Local vendors</li>
-        </ul>
-        <div class="xm-djs">
-          <strong>🎧 DJ lineup</strong>
-          <div class="xm-dj-list">
-            <span class="xm-dj">Laú</span>
-            <span class="xm-dj">Sebas</span>
-            <span class="xm-dj">imax713</span>
-            <span class="xm-dj">Ingrid</span>
-          </div>
-        </div>
-        <div class="xm-actions">
-          <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&amp;query=Temporary%20Coffee%203008%20McKinney%20St%20Houston%20TX%2077003" target="_blank" rel="noopener" data-cta="christmas_party_directions">Get Directions</a>
-          <a class="btn btn-ghost" id="christmas-party-share-btn" href="sms:?body=Christmas%20party%20with%20Sexy%20Pace%20%2B%20temporary.%21%20%F0%9F%8E%84%20Sat%20Dec%2012%2C%208AM-12PM%20at%203008%20McKinney%20St%3A%203%20mile%20run%2C%20coffee%2C%20DJs%2C%20local%20vendors%20and%20a%20toy%20drive.%20https%3A%2F%2Fsexypacerunningclub.com%2F%3Futm_source%3Dsexypacerunningclub.com%26utm_medium%3Dshare%26utm_campaign%3Dchristmas_party_2026%26utm_content%3Dshare_button%23christmas-party" data-cta="christmas_party_share">📲 Share With a Friend</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <script>
-    (function (s) { var e = s.previousElementSibling, t = e && Date.parse(e.getAttribute('data-expires')); if (t && Date.now() > t) e.remove(); })(document.currentScript);
-  </script>
-
-  <!-- ============================================================
        LAST RUN OF 2026 + HOLIDAY BREAK. Wed Dec 16 is the last run; no runs Wed Dec 23 (Christmas
        week) or Wed Dec 30 (NYE week); back Wed Jan 6, 2027. Phase 1 (until end of Dec 16) hypes
        the last run; phase 2 says "on break". Whole section gone after Jan 6; delete it then.
@@ -590,6 +498,10 @@
         <span class="eyebrow">Holiday break · back Wed, Jan 6</span>
         <h2>🎄 See you in 2027</h2>
         <p class="hb-lead">Thank you for an unforgettable 2026. No runs on Dec 23 or Dec 30. Rest up, eat well, and meet us back at Hermann Park on Wednesday, Jan 6 at 7PM.</p>
+        <p class="hb-lead" style="margin-top:-0.6rem;"><strong>Before the year wraps, tell us how we did.</strong> Your volunteer team puts on every Wednesday and every special event for you, and your feedback shapes 2027. Share thoughts on this year's events, what you want next year, and give shoutouts to runners, leaders or the whole team. 💗</p>
+        <div class="xm-actions" style="margin-bottom:1.6rem;">
+          <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScqe9CJk7anxCduF5bYzIMvMVgkrcmcUZtV5uqRTI1hdAHrzg/viewform?usp=header" target="_blank" rel="noopener" data-cta="survey_cta">💗 Take the End-of-Year Survey</a>
+        </div>
       </div>
       <ul class="hb-dates">
         <li class="hb-date is-run"><b>Wed Dec 16</b><span>Last run of 2026 · 7PM</span></li>
@@ -622,35 +534,11 @@
       }
     }
 
-    wireShareButton('christmas-party-share-btn', {
-      title: 'temporary. Christmas Party — Sexy Pace Running Club',
-      text: 'Christmas party with Sexy Pace + temporary.! 🎄 Sat Dec 12, 8AM-12PM at 3008 McKinney St: 3 mile run, coffee, DJs, local vendors and a toy drive.',
-      url: 'https://sexypacerunningclub.com/?utm_source=sexypacerunningclub.com&utm_medium=share&utm_campaign=christmas_party_2026&utm_content=share_button#christmas-party'
-    });
-
     wireShareButton('last-run-share-btn', {
       title: 'Last Sexy Pace run of 2026',
       text: 'Last Sexy Pace run of 2026 is Wed Dec 16, 7PM at Hermann Park 🏁 Come close out the year with me!',
       url: 'https://sexypacerunningclub.com/?utm_source=sexypacerunningclub.com&utm_medium=share&utm_campaign=last_run_2026&utm_content=last_run_share#holiday-break'
     });
-
-    // Christmas party countdown chip (Sat Dec 12, 8AM-12PM CST). Gone with the section.
-    (function () {
-      var el = document.getElementById('xm-countdown');
-      if (!el) return;
-      var start = Date.parse('2026-12-12T08:00:00-06:00'), end = Date.parse('2026-12-12T12:00:00-06:00');
-      function tick() {
-        var n = Date.now(), ms = start - n;
-        if (n >= end) { el.textContent = '💗 That\'s a wrap. Thank you, Houston!'; return; }
-        if (ms <= 0) { el.textContent = '🎉 Happening NOW, until noon. Pull up!'; return; }
-        var h = Math.floor(ms / 3600000), d = Math.floor(h / 24), m = Math.floor(ms / 60000) % 60;
-        var day = function (t) { return new Date(t).toLocaleDateString('en-US', { timeZone: 'America/Chicago' }); };
-        if (day(n) === day(start)) el.textContent = '⏳ TODAY! Starts in ' + h + ' hrs ' + m + ' min';
-        else if (d >= 1) el.textContent = '⏳ ' + d + (d === 1 ? ' day, ' : ' days, ') + (h % 24) + ' hrs to go';
-        else el.textContent = '⏳ Tomorrow morning! ' + h + ' hrs ' + m + ' min to go';
-      }
-      tick(); setInterval(tick, 60000);
-    })();
 
     wireShareButton('hero-share-btn', {
       title: 'Sexy Pace Running Club',
@@ -716,7 +604,7 @@
         <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-1.webp" alt="Sexy Pace run highlight" width="800" height="1200" loading="lazy" /></a>
         <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-2.webp" alt="Sexy Pace run highlight" width="800" height="1200" loading="lazy" /></a>
         <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="gallery-3.webp" alt="Sexy Pace crew group photo after a run" width="800" height="1200" loading="lazy" /></a>
-        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="christmas-party-2026-flyer.webp" alt="Flyer: temporary. Christmas Party with Sexy Pace Run Club, Saturday Dec 12, 8AM to 12PM at 3008 McKinney St. Run, coffee, rave, toy drive." width="900" height="1125" loading="lazy" /></a>
+        <a href="https://www.instagram.com/sexypacerunningclub_/" target="_blank" rel="noopener"><img src="christmas-party-2026-flyer.webp" alt="Flyer from the temporary. Christmas Party with Sexy Pace Run Club, Dec 12: run, coffee, rave, toy drive." width="900" height="1125" loading="lazy" /></a>
       </div>
       <div id="photos" class="section-head" style="margin-top:2.5rem;">
         <span class="eyebrow">This Week's Photos</span>
