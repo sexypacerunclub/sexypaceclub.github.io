@@ -24,8 +24,7 @@ Every meaningful call-to-action on the site carries a `data-cta="..."` attribute
 | `last_run_share` | Holiday Break section "Bring a Friend to the Last Run" button, through Dec 16 (UTM campaign `last_run_2026`) |
 | `photos_banner` | Permanent banner under the nav, links to `#photos` — lets social traffic jump straight to the photo credits section without scrolling |
 | `photo_album` | Gallery section, Jacob's "View Jacob's Latest Photos" button — his most recent album (was an Adobe Lightroom share; now Google Photos) |
-| `photo_album_previous` | Gallery section, Jacob's "Previous Set" button — the album before his latest (same pattern as Johnny's) |
-| `photo_album_nick` | Gallery section, Nick's "View Nick's Photos" button — links to his Dropbox folder for that week's run |
+| `photo_album_lulu` | Gallery section, Jacob's "Lulu Event Photos" button (replaced `photo_album_previous`, Dec 2026) |
 | `photo_album_johnny` | Gallery section, Johnny's "View Johnny's Latest Photos" button — his most recent Google Photos album |
 | `photo_album_johnny_previous` | Gallery section, Johnny's "Previous Set" button — the album before his latest (same pattern as Jacob's This Week / Last Week) |
 | `sponsor` | Sponsors section |
